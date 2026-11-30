@@ -3,253 +3,1641 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DriveRate USA — Auto Insurance Standalone HTML</title>
+  <title>ApexGuard Auto — Compare Auto Insurance Rates &amp; Request a Quote</title>
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .font-display-auto { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .font-display-home { font-family: 'Fraunces', serif; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
   </style>
-  <!-- RINGBA DNI & RTB TAG SCRIPT (Replace YOUR_RINGBA_ID with your Ringba Campaign Tag ID) -->
-  <script>
-    window._rgba_tags = window._rgba_tags || [];
-    window._rgba_tags.push({ vertical: "auto", market: "US" });
-  </script>
-  <script src="//b-js.ringba.com/YOUR_RINGBA_ID" async></script>
 </head>
-<body>
-<main id="lp-auto" class="vertical-page bg-white text-slate-900">
-    <!-- Top Compliance & Live Savings Ticker -->
-    <div class="bg-[#0F172A] text-white text-xs py-2 border-b border-slate-800 overflow-hidden">
-      <div class="animate-ticker flex items-center gap-10 whitespace-nowrap px-4">
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> <strong>LIVE US RATES UPDATED:</strong> Drivers in TX, FL, CA, OH &amp; PA saving up to <strong>$610/yr</strong></span>
-        <span>•</span>
-        <span>Recent Call Match: <strong>Marcus T. (Dallas, TX)</strong> switched &amp; saved <strong>$54/mo</strong></span>
-        <span>•</span>
-        <span>Recent Call Match: <strong>Elena R. (Tampa, FL)</strong> locked multi-car discount in 4 mins</span>
-        <span>•</span>
-        <span>Licensed US Insurance Agents Standing By — <strong>Zero Obligation Phone Quotes</strong></span>
-        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> <strong>LIVE US RATES UPDATED:</strong> Drivers in TX, FL, CA, OH &amp; PA saving up to <strong>$610/yr</strong></span>
-        <span>•</span>
-        <span>Recent Call Match: <strong>Marcus T. (Dallas, TX)</strong> switched &amp; saved <strong>$54/mo</strong></span>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-700 to-teal-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block">ApexGuard Auto</span>
+          <span class="text-[11px] font-medium text-slate-500 hidden sm:block">US Auto Rate Comparison</span>
+        </div>
+      </a>
+
+      <!-- Navigation & Quick /exec Setup Action -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
+          <a href="#rate-preview" class="hover:text-slate-900 transition">Compare Rates</a>
+          <a href="#how-it-works" class="hover:text-slate-900 transition">How It Works</a>
+          <a href="#google-form-setup" class="hover:text-slate-900 transition">Sheet / Web App Setup</a>
+          <a href="#faq-compliance" class="hover:text-slate-900 transition">FAQ &amp; Privacy</a>
+        </nav>
+
+        <button
+          type="button"
+          id="toggle-config-btn"
+          onclick="toggleConfigDrawer(true)"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.99] transition shadow-sm cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+          </svg>
+          <span>Connect /exec</span>
+          <span id="header-config-badge" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-amber-500/20 text-amber-300">Demo Mode</span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <!-- Sticky Auto Header with Ringba DNI Number -->
-    <div class="sticky z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm top-0">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shadow-md shadow-blue-600/20">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-          </div>
-          <div>
-            <span class="font-display-auto font-extrabold text-xl tracking-tight text-[#0F172A]">DriveRate<span class="text-[#2563EB]">USA</span></span>
-            <span class="block text-[11px] font-medium text-slate-500">National Auto Rate Comparison Desk</span>
-          </div>
-        </div>
+  <!-- Hero Section: Rate Comparison Value Prop + 3-Step Multi-Step Quote Flow -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white">
+    <!-- Decorative Radial Glow -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-500/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 rounded-full bg-teal-500/15 blur-3xl"></div>
 
-        <div class="flex items-center gap-3 sm:gap-5">
-          <div class="hidden md:flex flex-col items-end">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-600">
-              <span class="relative flex h-2.5 w-2.5 text-emerald-500 live-pulse">
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-              </span>
-              <span>Licensed Agents Available Now (Wait: &lt; 15s)</span>
-            </div>
-            <span class="text-[11px] text-slate-500">Mon–Sun • 7:00 AM – 11:00 PM EST</span>
-          </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
-          <!-- Ringba DNI Click-to-Call CTA -->
-          <a href="tel:+18885550192" onclick="trackRingbaCall('auto_header_cta', '+18885550192')" data-ringba-number="+18885550192" class="group flex items-center gap-2.5 bg-[#10B981] hover:bg-emerald-600 text-white px-4 sm:px-5 py-2.5 rounded-xl font-extrabold shadow-lg shadow-emerald-600/25 transition transform hover:-translate-y-0.5" target="_blank" rel="noopener noreferrer">
-            <svg class="w-5 h-5 animate-bounce" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>
-            <div class="text-left leading-tight">
-              <span class="block text-[10px] uppercase tracking-wider text-emerald-100 font-bold">Tap to Call Toll-Free</span>
-              <span class="text-sm sm:text-base tracking-tight font-black ringba-phone-display">(888) 555-0192</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Hero Section with Interactive Ringba Qualifier Funnel -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-slate-50 via-blue-50/40 to-white pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-slate-200">
-      <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Left Copy Column -->
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-100/80 border border-blue-200 text-[#2563EB] text-xs font-bold">
-            <span>🇺🇸 2026 US Auto Rate Reduction Program</span>
-            <span class="px-2 py-0.5 rounded-full bg-[#2563EB] text-white text-[10px]">50 States</span>
+        <!-- Left Column: Compare-Rates Headline, Instant ZIP Preview & Carrier Comparison Cards -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-xs font-medium text-blue-200">
+              <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+              <span>US Auto Rate Comparison</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-xs font-medium text-teal-200">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>1-Link Google Sheet / Web App Ready</span>
+            </span>
           </div>
 
-          <h1 class="font-display-auto text-3xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight leading-[1.12]">
-            Drivers Paying Over <span class="text-[#2563EB] underline decoration-blue-300 decoration-4 underline-offset-4">$115/Mo</span> Could Save Up To <span class="text-[#10B981]">$610/Year</span> With One Quick Call.
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">
+            Compare Auto Insurance Rates &amp; <span class="text-teal-300">Spot Potential Savings.</span>
           </h1>
 
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-            Stop overpaying for the exact same coverage. Speak directly with a licensed US auto insurance specialist in under 30 seconds to compare top-rated national carriers side-by-side—<strong>no endless forms or spam emails.</strong>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+            Check sample starting estimates by US ZIP code, compare carrier highlights side by side, and complete our 3-step quote form—sent straight to your Google Sheet via one single <code class="text-teal-200">/exec</code> link.
           </p>
 
-          <!-- Trustpilot-Style Rating & Key Benefits -->
-          <div class="flex flex-wrap items-center gap-4 pt-1">
-            <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm">
-              <div class="flex text-emerald-500 text-sm">★★★★★</div>
-              <span class="text-xs font-extrabold text-slate-900">4.9 / 5.0</span>
-              <span class="text-xs text-slate-500">(14,820+ US Drivers)</span>
+          <!-- Instant ZIP Rate Preview Box -->
+          <div id="rate-preview" class="p-4 sm:p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-teal-300">Instant Rate Preview</p>
+                <p class="text-sm text-slate-200">Enter your 5-digit US ZIP code to preview sample monthly starting rates</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <label for="hero-zip-input" class="sr-only">5-digit US ZIP code</label>
+                <input
+                  type="text"
+                  id="hero-zip-input"
+                  inputmode="numeric"
+                  maxlength="5"
+                  placeholder="e.g. 78701"
+                  oninput="handleHeroZipInput()"
+                  class="w-28 sm:w-32 px-3 py-2 rounded-xl bg-slate-950/70 border border-white/20 text-white placeholder-slate-400 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-400"
+                />
+                <button
+                  type="button"
+                  onclick="applyHeroZipToQuote()"
+                  class="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer whitespace-nowrap"
+                >
+                  Apply ZIP
+                </button>
+              </div>
             </div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">✓</span>
-              <span>SR-22 &amp; Multi-Car Discounts</span>
-            </div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">✓</span>
-              <span>Same-Day Proof of Insurance</span>
-            </div>
-          </div>
 
-          <!-- Carrier Comparison Logos (Clean Vector Badges) -->
-          <div class="pt-3">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Compare Rates From Top National &amp; Regional Carriers:</p>
+            <!-- Sample Carrier Rate Comparison Grid -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="bg-white border border-slate-200 rounded-xl py-2.5 px-3 text-center font-display-auto font-extrabold text-slate-700 text-sm shadow-sm">PROGRESSIVE</div>
-              <div class="bg-white border border-slate-200 rounded-xl py-2.5 px-3 text-center font-display-auto font-extrabold text-slate-700 text-sm shadow-sm">GEICO</div>
-              <div class="bg-white border border-slate-200 rounded-xl py-2.5 px-3 text-center font-display-auto font-extrabold text-slate-700 text-sm shadow-sm">StateFarm</div>
-              <div class="bg-white border border-slate-200 rounded-xl py-2.5 px-3 text-center font-display-auto font-extrabold text-slate-700 text-sm shadow-sm">Allstate</div>
+              <!-- Carrier 1 -->
+              <div class="p-3 rounded-xl bg-slate-950/60 border border-teal-400/40 relative">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300 mb-1">Lowest Est.</span>
+                <p class="font-bold text-white text-xs sm:text-sm">Apex Auto</p>
+                <p class="text-xl font-extrabold text-teal-300 mt-0.5"><span id="rate-apex">$58</span><span class="text-xs font-normal text-slate-400">/mo*</span></p>
+                <p class="text-[11px] text-slate-300 mt-1">Safe-Driver + Multi-Car</p>
+              </div>
+
+              <!-- Carrier 2 -->
+              <div class="p-3 rounded-xl bg-slate-950/50 border border-white/10">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 mb-1">Fast Claims</span>
+                <p class="font-bold text-white text-xs sm:text-sm">ClearRoad</p>
+                <p class="text-xl font-extrabold text-white mt-0.5"><span id="rate-clearroad">$61</span><span class="text-xs font-normal text-slate-400">/mo*</span></p>
+                <p class="text-[11px] text-slate-300 mt-1">24/7 Roadside Included</p>
+              </div>
+
+              <!-- Carrier 3 -->
+              <div class="p-3 rounded-xl bg-slate-950/50 border border-white/10">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-slate-300 mb-1">Bundle Ready</span>
+                <p class="font-bold text-white text-xs sm:text-sm">SafeDrive</p>
+                <p class="text-xl font-extrabold text-white mt-0.5"><span id="rate-safedrive">$64</span><span class="text-xs font-normal text-slate-400">/mo*</span></p>
+                <p class="text-[11px] text-slate-300 mt-1">Home + Auto Discount</p>
+              </div>
+
+              <!-- Carrier 4 -->
+              <div class="p-3 rounded-xl bg-slate-950/50 border border-white/10">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-slate-300 mb-1">Full Cover</span>
+                <p class="font-bold text-white text-xs sm:text-sm">Crestline</p>
+                <p class="text-xl font-extrabold text-white mt-0.5"><span id="rate-crestline">$69</span><span class="text-xs font-normal text-slate-400">/mo*</span></p>
+                <p class="text-[11px] text-slate-300 mt-1">Accident Forgiveness</p>
+              </div>
             </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+              <span>*Illustrative sample starting estimates only; actual rates depend on driver, vehicle &amp; coverage.</span>
+              <span id="zip-region-label" class="font-semibold text-teal-300">National Sample</span>
+            </div>
+
+            <p id="hero-zip-feedback" class="hidden text-xs font-medium text-teal-200 bg-teal-500/15 border border-teal-400/30 px-3 py-2 rounded-xl"></p>
+          </div>
+
+          <!-- Trust Highlights -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="font-semibold text-white text-sm">Under 2 Minutes</h2>
+                <p class="text-xs text-slate-300 mt-0.5">3 quick steps covering driver, vehicles, address, and contact info.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                </svg>
+              </div>
+              <div>
+                <h2 class="font-semibold text-white text-sm">1-Link Instant Sync</h2>
+                <p class="text-xs text-slate-300 mt-0.5">Paste a single Google Apps Script <code class="text-teal-200">/exec</code> URL—no entry IDs needed.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Banner showing whether Web App /exec URL is configured or in Preview/Demo Mode -->
+          <div id="mode-status-banner" class="p-4 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-100 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-amber-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+              </svg>
+              <div>
+                <p id="mode-status-title" class="font-semibold text-amber-200">Preview / Test Mode Active</p>
+                <p id="mode-status-desc" class="text-amber-100/90 mt-0.5">
+                  You can test all 3 steps right now. Paste your Google Apps Script <code class="px-1 py-0.5 rounded bg-black/30 text-amber-200">/exec</code> link to start logging live quotes to Google Sheets.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="toggleConfigDrawer(true)"
+              class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-semibold text-xs hover:bg-amber-300 transition cursor-pointer"
+            >
+              Paste /exec Link
+            </button>
           </div>
         </div>
 
-        <!-- Right Interactive Ringba Call-Qualifier Card -->
-        <div class="lg:col-span-5">
-          <div class="bg-white rounded-3xl border-2 border-[#2563EB]/20 shadow-2xl shadow-blue-950/10 p-6 sm:p-7 relative">
-            <div class="absolute -top-3.5 left-6 bg-[#0F172A] text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
-              Instant Phone Rate Lock
-            </div>
-
-            <!-- Step 1: Quick Qualifier Form -->
-            <div id="auto-step-1" class="space-y-4 pt-1">
-              <div class="flex items-center justify-between">
-                <h2 class="font-display-auto text-xl font-extrabold text-[#0F172A]">Check Your ZIP Code Eligibility</h2>
-                <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">Step 1 of 2</span>
-              </div>
-              <p class="text-xs text-slate-500">Enter your details below to connect directly with the highest-discount carrier desk in your state.</p>
-
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Your US ZIP Code</label>
-                <input id="auto-zip" type="text" maxlength="5" placeholder="e.g. 75201" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-500/20 outline-none text-base font-bold text-slate-900">
+        <!-- Right Column: Multi-Step Auto Insurance Quote Card -->
+        <div class="lg:col-span-6">
+          <div class="bg-white text-slate-900 rounded-3xl shadow-2xl shadow-slate-950/50 border border-slate-200/80 overflow-hidden">
+            <!-- Step Progress Header -->
+            <div class="bg-slate-50 px-5 sm:px-7 pt-5 pb-4 border-b border-slate-200/80">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Free Rate Comparison</span>
+                  <h2 id="step-heading" class="text-lg sm:text-xl font-bold text-slate-900">Step 1: Driver &amp; Vehicles</h2>
+                </div>
+                <span id="step-counter" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/70">
+                  Step 1 of 3
+                </span>
               </div>
 
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Current Auto Insurer</label>
-                <select id="auto-carrier" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#2563EB] outline-none text-sm font-semibold text-slate-800 bg-white">
-                  <option value="State Farm">State Farm</option>
-                  <option value="GEICO">GEICO</option>
-                  <option value="Progressive">Progressive</option>
-                  <option value="Allstate">Allstate</option>
-                  <option value="Liberty Mutual / Farmers">Liberty Mutual / Farmers</option>
-                  <option value="Currently Uninsured">Currently Uninsured (Need Policy Today)</option>
-                </select>
+              <!-- Visual Progress Bar -->
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="quote-progress-bar">
+                <div id="quote-progress-fill" class="h-full bg-gradient-to-r from-blue-600 to-teal-500 rounded-full transition-all duration-300 w-1/3"></div>
               </div>
 
-              <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="selectAutoVehicles('1 Vehicle')" id="veh-1" class="auto-veh-btn py-2.5 px-3 rounded-xl border-2 border-[#2563EB] bg-blue-50 text-[#2563EB] text-xs font-extrabold transition">
-                  1 Vehicle
+              <!-- Step Indicator Tabs -->
+              <div class="grid grid-cols-3 gap-2 mt-3 text-xs font-medium">
+                <button type="button" onclick="jumpToStep(1)" data-step-tab="1" class="step-tab text-left flex items-center gap-1.5 text-blue-700 font-semibold cursor-pointer">
+                  <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] flex items-center justify-center shrink-0">1</span>
+                  <span class="truncate">Driver &amp; Cars</span>
                 </button>
-                <button type="button" onclick="selectAutoVehicles('2+ Vehicles (Multi-Car)')" id="veh-2" class="auto-veh-btn py-2.5 px-3 rounded-xl border border-slate-200 hover:border-blue-300 text-slate-700 text-xs font-bold transition">
-                  2+ Vehicles (+22% Off)
+                <button type="button" onclick="jumpToStep(2)" data-step-tab="2" class="step-tab text-left flex items-center gap-1.5 text-slate-500 hover:text-slate-800 cursor-pointer">
+                  <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[11px] flex items-center justify-center shrink-0">2</span>
+                  <span class="truncate">Address &amp; ZIP</span>
+                </button>
+                <button type="button" onclick="jumpToStep(3)" data-step-tab="3" class="step-tab text-left flex items-center gap-1.5 text-slate-500 hover:text-slate-800 cursor-pointer">
+                  <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[11px] flex items-center justify-center shrink-0">3</span>
+                  <span class="truncate">Contact &amp; Submit</span>
                 </button>
               </div>
-
-              <button type="button" onclick="unlockAutoCallDesk()" class="w-full py-4 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-extrabold text-base shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2">
-                <span>Unlock My Toll-Free Rate Desk</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
-              </button>
-
-              <div class="relative flex py-1 items-center">
-                <div class="flex-grow border-t border-slate-200"></div>
-                <span class="flex-shrink mx-3 text-[11px] font-bold uppercase text-slate-400">Or Skip &amp; Call Now</span>
-                <div class="flex-grow border-t border-slate-200"></div>
-              </div>
-
-              <a href="tel:+18885550192" onclick="trackRingbaCall('auto_card_direct', '+18885550192')" class="w-full py-3.5 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white font-extrabold text-base shadow-md flex items-center justify-center gap-2 transition" target="_blank" rel="noopener noreferrer">
-                <span>📞 Call (888) 555-0192 Direct</span>
-              </a>
             </div>
 
-            <!-- Step 2: Unlocked Ringba Click-to-Call Priority Pass -->
-            <div id="auto-step-2" class="hidden space-y-4 pt-1 text-center">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
-                <span>✓ Priority Rate Desk Unlocked for ZIP</span>
-                <span id="auto-display-zip" class="underline">75201</span>
+            <!-- Form Body -->
+            <form id="auto-quote-form" novalidate class="p-5 sm:p-7 space-y-5">
+              <!-- Validation Summary Alert -->
+              <div id="validation-alert" class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm" role="alert">
+                <p class="font-semibold">Please check the highlighted fields before continuing:</p>
+                <ul id="validation-list" class="list-disc list-inside mt-1 space-y-0.5 text-red-700"></ul>
               </div>
 
-              <h3 class="font-display-auto text-2xl font-extrabold text-[#0F172A]">
-                Your Estimated Savings: <span class="text-[#10B981]">$48 – $59/mo</span>
-              </h3>
-              <p class="text-xs text-slate-600">
-                Reference ID <strong id="auto-ref-id" class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-900">#DR-84920</strong> has been attached to your call session. Tap below to speak with a licensed specialist now.
-              </p>
+              <!-- STEP 1: Driver Basics & Vehicles -->
+              <div id="step-1" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="firstName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                      First Name <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="firstName"
+                      name="firstName"
+                      autocomplete="given-name"
+                      required
+                      placeholder="e.g., Jordan"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    />
+                    <p id="err-firstName" class="hidden text-xs text-red-600 mt-1"></p>
+                  </div>
 
-              <a href="tel:+18885550192" onclick="trackRingbaCall('auto_unlocked_cta', '+18885550192')" class="block w-full py-4 px-5 rounded-2xl bg-[#10B981] hover:bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 transition transform hover:scale-[1.01]" target="_blank" rel="noopener noreferrer">
-                <span class="block text-xs font-bold uppercase tracking-wider text-emerald-100">Tap To Connect (0 Min Hold Time)</span>
-                <span class="block text-2xl font-black tracking-tight mt-0.5">(888) 555-0192</span>
-              </a>
+                  <div>
+                    <label for="lastName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                      Last Name <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="lastName"
+                      name="lastName"
+                      autocomplete="family-name"
+                      required
+                      placeholder="e.g., Taylor"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    />
+                    <p id="err-lastName" class="hidden text-xs text-red-600 mt-1"></p>
+                  </div>
+                </div>
 
-              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-[11px] text-slate-600 flex items-center justify-between">
-                <span>Agent Status: <strong class="text-emerald-600">Online &amp; Ready</strong></span>
-                <button onclick="resetAutoStep()" class="text-blue-600 font-bold hover:underline">Edit ZIP</button>
+                <div>
+                  <label for="dob" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Date of Birth <span class="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    id="dob"
+                    name="dob"
+                    autocomplete="bday"
+                    required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                  />
+                  <p class="text-xs text-slate-500 mt-1">Primary driver must be at least 16 years old.</p>
+                  <p id="err-dob" class="hidden text-xs text-red-600 mt-1"></p>
+                </div>
+
+                <!-- Primary Vehicle -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-slate-800">Primary Vehicle</span>
+                    <span class="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200/70">Required</span>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="vehicle1Make" class="block text-xs font-semibold text-slate-700 mb-1">
+                        Vehicle Make <span class="text-red-600">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="vehicle1Make"
+                        name="vehicle1Make"
+                        required
+                        placeholder="e.g., Toyota"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                      />
+                      <p id="err-vehicle1Make" class="hidden text-xs text-red-600 mt-1"></p>
+                    </div>
+
+                    <div>
+                      <label for="vehicle1Model" class="block text-xs font-semibold text-slate-700 mb-1">
+                        Vehicle Model <span class="text-red-600">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="vehicle1Model"
+                        name="vehicle1Model"
+                        required
+                        placeholder="e.g., RAV4"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                      />
+                      <p id="err-vehicle1Model" class="hidden text-xs text-red-600 mt-1"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Optional Second Vehicle -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="addSecondVehicle" class="flex items-center gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        id="addSecondVehicle"
+                        onchange="toggleSecondVehicle()"
+                        class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600"
+                      />
+                      <span class="text-sm font-semibold text-slate-800">Add a second vehicle (multi-car savings)</span>
+                    </label>
+                    <span class="text-xs text-slate-500">Optional</span>
+                  </div>
+
+                  <div id="second-vehicle-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                    <div>
+                      <label for="vehicle2Make" class="block text-xs font-semibold text-slate-700 mb-1">
+                        2nd Vehicle Make
+                      </label>
+                      <input
+                        type="text"
+                        id="vehicle2Make"
+                        name="vehicle2Make"
+                        placeholder="e.g., Honda"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                      />
+                    </div>
+
+                    <div>
+                      <label for="vehicle2Model" class="block text-xs font-semibold text-slate-700 mb-1">
+                        2nd Vehicle Model
+                      </label>
+                      <input
+                        type="text"
+                        id="vehicle2Model"
+                        name="vehicle2Model"
+                        placeholder="e.g., Civic"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                  <button
+                    type="button"
+                    onclick="nextStep(1)"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 active:scale-[0.99] transition cursor-pointer"
+                  >
+                    <span>Next: Garaging Address</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                  </button>
+                </div>
               </div>
-            </div>
+
+              <!-- STEP 2: Garaging Address & Location -->
+              <div id="step-2" class="hidden space-y-4">
+                <div>
+                  <label for="streetAddress" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Street Address <span class="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="streetAddress"
+                    name="streetAddress"
+                    autocomplete="street-address"
+                    required
+                    placeholder="e.g., 742 Evergreen Terrace, Apt 2B"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                  />
+                  <p id="err-streetAddress" class="hidden text-xs text-red-600 mt-1"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="city" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                      City <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="city"
+                      name="city"
+                      autocomplete="address-level2"
+                      required
+                      placeholder="e.g., Austin"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    />
+                    <p id="err-city" class="hidden text-xs text-red-600 mt-1"></p>
+                  </div>
+
+                  <div>
+                    <label for="state" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                      State <span class="text-red-600">*</span>
+                    </label>
+                    <select
+                      id="state"
+                      name="state"
+                      autocomplete="address-level1"
+                      required
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                    >
+                      <option value="">Select state...</option>
+                      <option value="AL">Alabama (AL)</option>
+                      <option value="AK">Alaska (AK)</option>
+                      <option value="AZ">Arizona (AZ)</option>
+                      <option value="AR">Arkansas (AR)</option>
+                      <option value="CA">California (CA)</option>
+                      <option value="CO">Colorado (CO)</option>
+                      <option value="CT">Connecticut (CT)</option>
+                      <option value="DE">Delaware (DE)</option>
+                      <option value="DC">District of Columbia (DC)</option>
+                      <option value="FL">Florida (FL)</option>
+                      <option value="GA">Georgia (GA)</option>
+                      <option value="HI">Hawaii (HI)</option>
+                      <option value="ID">Idaho (ID)</option>
+                      <option value="IL">Illinois (IL)</option>
+                      <option value="IN">Indiana (IN)</option>
+                      <option value="IA">Iowa (IA)</option>
+                      <option value="KS">Kansas (KS)</option>
+                      <option value="KY">Kentucky (KY)</option>
+                      <option value="LA">Louisiana (LA)</option>
+                      <option value="ME">Maine (ME)</option>
+                      <option value="MD">Maryland (MD)</option>
+                      <option value="MA">Massachusetts (MA)</option>
+                      <option value="MI">Michigan (MI)</option>
+                      <option value="MN">Minnesota (MN)</option>
+                      <option value="MS">Mississippi (MS)</option>
+                      <option value="MO">Missouri (MO)</option>
+                      <option value="MT">Montana (MT)</option>
+                      <option value="NE">Nebraska (NE)</option>
+                      <option value="NV">Nevada (NV)</option>
+                      <option value="NH">New Hampshire (NH)</option>
+                      <option value="NJ">New Jersey (NJ)</option>
+                      <option value="NM">New Mexico (NM)</option>
+                      <option value="NY">New York (NY)</option>
+                      <option value="NC">North Carolina (NC)</option>
+                      <option value="ND">North Dakota (ND)</option>
+                      <option value="OH">Ohio (OH)</option>
+                      <option value="OK">Oklahoma (OK)</option>
+                      <option value="OR">Oregon (OR)</option>
+                      <option value="PA">Pennsylvania (PA)</option>
+                      <option value="RI">Rhode Island (RI)</option>
+                      <option value="SC">South Carolina (SC)</option>
+                      <option value="SD">South Dakota (SD)</option>
+                      <option value="TN">Tennessee (TN)</option>
+                      <option value="TX">Texas (TX)</option>
+                      <option value="UT">Utah (UT)</option>
+                      <option value="VT">Vermont (VT)</option>
+                      <option value="VA">Virginia (VA)</option>
+                      <option value="WA">Washington (WA)</option>
+                      <option value="WV">West Virginia (WV)</option>
+                      <option value="WI">Wisconsin (WI)</option>
+                      <option value="WY">Wyoming (WY)</option>
+                    </select>
+                    <p id="err-state" class="hidden text-xs text-red-600 mt-1"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="zipCode" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    ZIP / Postal Code <span class="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="zipCode"
+                    name="zipCode"
+                    inputmode="numeric"
+                    autocomplete="postal-code"
+                    required
+                    placeholder="e.g., 78701"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                  />
+                  <p id="err-zipCode" class="hidden text-xs text-red-600 mt-1"></p>
+                </div>
+
+                <div class="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onclick="prevStep(2)"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                    <span>Back</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="nextStep(2)"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md shadow-blue-600/20 active:scale-[0.99] transition cursor-pointer"
+                  >
+                    <span>Next: Contact &amp; Rates</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 3: Contact & Rate Match -->
+              <div id="step-3" class="hidden space-y-4">
+                <div>
+                  <label for="phone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                    Phone Number <span class="text-red-600">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    autocomplete="tel"
+                    required
+                    placeholder="e.g., (512) 555-0194"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                  />
+                  <p id="err-phone" class="hidden text-xs text-red-600 mt-1"></p>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="email" class="block text-sm font-semibold text-slate-800">
+                      Email Address
+                    </label>
+                    <span class="text-xs font-medium text-slate-500">Optional — only sent if entered</span>
+                  </div>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    autocomplete="email"
+                    placeholder="e.g., jordan.taylor@example.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                  />
+                  <p id="err-email" class="hidden text-xs text-red-600 mt-1"></p>
+                </div>
+
+                <!-- TCPA Quote & Contact Consent -->
+                <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200/80">
+                  <label for="consentCheck" class="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      id="consentCheck"
+                      required
+                      class="w-4 h-4 mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-600 shrink-0"
+                    />
+                    <span class="text-xs text-slate-700 leading-relaxed">
+                      <strong>Quote &amp; TCPA Consent:</strong> By clicking <em>Compare &amp; Submit Quote</em>, I agree that ApexGuard and participating licensed insurance partners may contact me with auto insurance rate comparisons at the phone number (including via automated dialing or SMS where permitted) or optional email provided above. Consent is not a condition of purchase.
+                    </span>
+                  </label>
+                  <p id="err-consentCheck" class="hidden text-xs text-red-600 mt-1.5 pl-6"></p>
+                </div>
+
+                <div class="pt-2 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onclick="prevStep(3)"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                    <span>Back</span>
+                  </button>
+
+                  <button
+                    type="submit"
+                    id="submit-quote-btn"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white font-semibold text-sm shadow-lg shadow-blue-600/25 active:scale-[0.99] transition cursor-pointer"
+                  >
+                    <span id="submit-btn-text">Compare &amp; Submit Quote</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- CONFIRMATION STATE -->
+              <div id="quote-confirmation" class="hidden space-y-5" role="status" aria-live="polite">
+                <div class="p-4 sm:p-5 rounded-2xl bg-teal-50 border border-teal-200 flex items-start gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 id="confirmation-title" class="text-base sm:text-lg font-bold text-teal-950">Quote Request Received</h3>
+                    <p id="confirmation-message" class="text-xs sm:text-sm text-teal-800 mt-1 leading-relaxed"></p>
+                  </div>
+                </div>
+
+                <!-- Summary of Submitted Quote Data & Google Sheet Field Keys -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+                  <div class="px-4 py-3 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Submitted Details &amp; Payload Keys</span>
+                    <span id="submission-mode-tag" class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700"></span>
+                  </div>
+                  <div id="payload-summary-rows" class="divide-y divide-slate-200/80 text-xs sm:text-sm"></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+                  <button
+                    type="button"
+                    onclick="resetQuoteForm()"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition cursor-pointer"
+                  >
+                    <span>Start Another Quote</span>
+                  </button>
+
+                  <a
+                    id="direct-sheet-link-btn"
+                    href="https://docs.google.com/spreadsheets/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition"
+                  >
+                    <span>Open Google Sheets</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </form>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 3-Step How Pay-Per-Call Works -->
-    <section class="py-14 bg-white">
-      <div class="max-w-6xl mx-auto px-4">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <h2 class="font-display-auto text-2xl sm:text-3xl font-extrabold text-[#0F172A]">Why 140,000+ Americans Call Instead of Filling Out Forms</h2>
-          <p class="text-sm text-slate-600 mt-2">Online quote forms sell your phone number to dozens of call centers. One inbound call to DriveRate USA keeps you 100% in control.</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center mb-4">1</div>
-            <h3 class="font-display-auto font-bold text-lg text-[#0F172A]">Tap to Call Toll-Free</h3>
-            <p class="text-sm text-slate-600 mt-1.5">Connect immediately with a licensed US auto insurance advisor matched to your state’s underwriting rules.</p>
-          </div>
-          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="w-10 h-10 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center mb-4">2</div>
-            <h3 class="font-display-auto font-bold text-lg text-[#0F172A]">Compare Top Carriers Live</h3>
-            <p class="text-sm text-slate-600 mt-1.5">We apply safe-driver, bundling, homeowner, and low-mileage discounts across multiple A-rated insurers in 3 minutes.</p>
-          </div>
-          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white font-black flex items-center justify-center mb-4">3</div>
-            <h3 class="font-display-auto font-bold text-lg text-[#0F172A]">Lock In &amp; Save Up To $610</h3>
-            <p class="text-sm text-slate-600 mt-1.5">Switch seamlessly with zero lapse in coverage—your new agent even helps cancel your overpriced old policy.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Compliance & Ringba Buyer Approval Footer -->
-    <footer class="bg-[#0F172A] text-slate-400 text-xs py-10 border-t border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
-          <span class="font-display-auto font-extrabold text-white text-base">DriveRate<span class="text-blue-400">USA</span></span>
-          <div class="flex flex-wrap gap-5 text-slate-300 font-medium">
-            <a href="#privacy" onclick="showToast('Compliance Modal: Privacy Policy &amp; CCPA Notice Ready')" class="hover:text-white">Privacy Policy</a>
-            <a href="#terms" onclick="showToast('Compliance Modal: Terms of Service Ready')" class="hover:text-white">Terms of Use</a>
-            <a href="#dnc" onclick="showToast('Compliance Modal: Do Not Call Policy Ready')" class="hover:text-white">Do Not Call Policy</a>
-            <a href="#carriers" onclick="showToast('Compliance Modal: Participating Licensed Partners List')" class="hover:text-white">Participating Partners</a>
-          </div>
-        </div>
-        <p class="leading-relaxed text-[11px] text-slate-400">
-          <strong>ADVERTISING &amp; TCPA DISCLOSURE:</strong> DriveRateUSA.com is an independent insurance comparison and referral marketplace, not an insurance carrier or agency. By calling the toll-free number listed on this website, you consent to be connected with a licensed insurance agent or third-party partner who can provide auto insurance quotes. Average savings of $610/year are based on self-reported customer data from drivers who switched carriers between Jan 2025 and Oct 2026. Rates and discounts vary by state, driving record, vehicle type, and underwriting eligibility. Calls may be recorded and monitored for quality assurance and compliance.
+  <!-- How It Works / Why Compare Rates Section -->
+  <section id="how-it-works" class="py-14 sm:py-16 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs font-bold uppercase tracking-wider text-blue-600">How It Works &amp; Why Compare Rates</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Compare Rates, Capture Leads, Sync with 1 Link</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2">
+          Auto insurance pricing varies significantly by ZIP code, vehicle profile, and discount eligibility. Comparing options in a structured 3-step flow keeps visitors engaged and sends every response straight to your Google Sheet via a single <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">/exec</code> URL.
         </p>
       </div>
-    </footer>
-  </main>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-4">1</span>
+          <h3 class="font-bold text-slate-900 text-lg">Preview &amp; Enter Driver + Vehicles</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Visitors explore illustrative rate benchmarks by ZIP code, then enter their name, date of birth, primary vehicle make &amp; model, and optional second vehicle.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <span class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-4">2</span>
+          <h3 class="font-bold text-slate-900 text-lg">Add Address, Phone &amp; Consent</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Step 2 captures street address, city, US state, and ZIP code; Step 3 collects phone number, optional email (only submitted when entered), and TCPA consent.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center mb-4">3</span>
+          <h3 class="font-bold text-slate-900 text-lg">Post via 1 Google Web App Link</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Submissions post directly to your Google Apps Script <code class="text-xs bg-slate-200 px-1.5 py-0.5 rounded">/exec</code> URL with clean field keys (<code class="text-xs bg-slate-200 px-1.5 py-0.5 rounded">firstName</code>, <code class="text-xs bg-slate-200 px-1.5 py-0.5 rounded">phone</code>, etc.)—no <code class="text-xs bg-slate-200 px-1.5 py-0.5 rounded">entry.</code> IDs needed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inline 1-Link Google Apps Script (/exec) Configuration Section -->
+  <section id="google-form-setup" class="py-14 sm:py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 lg:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200/70">
+              <span>1-Link Google Sheet / Apps Script Setup</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Paste Your Google Web App <code class="text-blue-600">/exec</code> Link</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-1 max-w-3xl">
+              Just paste your single <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">https://script.google.com/macros/s/.../exec</code> link below and click <strong>Save &amp; Connect</strong>. All 11 quote fields are mapped automatically!
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onclick="resetWebhookConfig()"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-red-200 text-red-700 hover:bg-red-50 transition cursor-pointer"
+            >
+              Clear Link
+            </button>
+            <button
+              type="button"
+              onclick="saveWebhookConfig()"
+              class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition cursor-pointer"
+            >
+              Save &amp; Connect
+            </button>
+          </div>
+        </div>
+
+        <!-- Config Feedback Toast/Banner -->
+        <div id="config-feedback" class="hidden mt-5 p-3.5 rounded-xl text-sm font-medium"></div>
+
+        <!-- Single /exec Endpoint Input -->
+        <div class="mt-6 space-y-5">
+          <div>
+            <label for="cfg-webhook-url" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Google Web App <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">/exec</code> URL
+            </label>
+            <input
+              type="url"
+              id="cfg-webhook-url"
+              placeholder="https://script.google.com/macros/s/AKfycbx.../exec"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+            />
+            <p class="text-xs text-slate-500 mt-1.5">
+              <strong>Going live on GitHub Pages?</strong> Also paste this same <code class="bg-slate-100 px-1 rounded">/exec</code> URL into <code class="bg-slate-100 px-1 rounded">const DEFAULT_WEBHOOK_URL = '';</code> inside <code class="bg-slate-100 px-1 rounded">index.html</code> so every visitor's browser sends leads automatically.
+            </p>
+          </div>
+
+          <!-- Automatic Field Keys Reference Pill Grid -->
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">Automatic Field Keys Sent to Your Apps Script (<code class="lowercase font-mono">e.parameter</code>)</p>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">firstName</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">lastName</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">dob</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">streetAddress</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">city</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">state</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">zipCode</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">phone</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">email (if entered)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">vehicle1</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">vehicle2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact FAQ & Compliance Footer -->
+  <footer id="faq-compliance" class="bg-slate-900 text-slate-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <!-- Compact FAQ Grid -->
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-400">Quick FAQ</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Rate Comparison &amp; Form Questions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
+          <div class="p-4 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+            <h3 class="font-semibold text-white text-sm">Are the carrier rates shown final quotes?</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              No. Sample monthly starting rates shown in the comparison strip are illustrative estimates only; actual premiums depend on driving history, coverage limits, garaging ZIP, vehicle profile, and carrier underwriting.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+            <h3 class="font-semibold text-white text-sm">Is my email address required?</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              No. Email is optional on Step 3 and is only included in the submitted <code class="text-slate-200">URLSearchParams</code> payload when you enter a value.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+            <h3 class="font-semibold text-white text-sm">Where do submissions go on GitHub Pages?</h3>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              Once you paste your Google Apps Script <code class="text-slate-200">/exec</code> URL, every completed 3-step quote is sent via <code class="text-slate-200">POST</code> straight into your connected Google Sheet automatically.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm">A</span>
+          <span class="font-bold text-white text-base">ApexGuard Auto Rate Compare</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm text-slate-400">
+          <a href="#top" class="hover:text-white transition">Compare Rates</a>
+          <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
+          <a href="#google-form-setup" class="hover:text-white transition">Sheet / Web App Setup</a>
+        </div>
+      </div>
+
+      <!-- TCPA Consent & Privacy Note -->
+      <div class="text-xs text-slate-400 leading-relaxed space-y-2 max-w-5xl">
+        <p>
+          <strong class="text-slate-200">TCPA &amp; Quote Consent Disclosure:</strong> Submitting a quote request with the TCPA consent box checked constitutes your express written consent for ApexGuard and participating licensed insurance providers or agents to contact you regarding auto insurance rate quotes using the phone number (including automated telephone dialing systems or SMS/text messages where permitted) or optional email address you provide. Consent is not required to purchase goods or services.
+        </p>
+        <p>
+          <strong class="text-slate-200">Privacy &amp; Rate Disclaimer:</strong> This page is a static front-end template intended for GitHub Pages and routes submitted fields to your configured Google Web App endpoint. Illustrative sample rates are for comparison demonstration only and do not guarantee coverage or specific pricing. Avoid submitting sensitive government ID numbers or payment card details through standard web forms.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Setup Drawer Modal (Accessible from Header Button) -->
+  <div id="config-drawer-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="drawer-title" class="text-xl font-bold text-slate-900">Connect Google Web App (/exec)</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Paste your Google Apps Script <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">/exec</code> URL below to start saving quote submissions to your Google Sheet.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="toggleConfigDrawer(false)"
+          aria-label="Close modal"
+          class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div>
+        <label for="quick-webhook-url" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+          Google Web App /exec URL
+        </label>
+        <input
+          type="url"
+          id="quick-webhook-url"
+          placeholder="https://script.google.com/macros/s/AKfycbx.../exec"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+        />
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+        <a
+          href="#google-form-setup"
+          onclick="toggleConfigDrawer(false)"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition"
+        >
+          <span>View Setup Details</span>
+        </a>
+
+        <button
+          type="button"
+          onclick="saveQuickUrl()"
+          class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Save &amp; Connect
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * OPTIONAL PRODUCTION DEFAULT:
+     * Paste your Google Apps Script Web App `/exec` URL between the quotes below before pushing
+     * to GitHub Pages so all visitors send submissions automatically without browser setup.
+     */
+    const DEFAULT_WEBHOOK_URL = '';
+
+    /**
+     * Storage key for persisting the /exec URL in localStorage for instant browser testing.
+     */
+    const STORAGE_KEY = 'apexguard_apps_script_exec_url_v1';
+
+    /**
+     * All quote fields sent automatically as clean parameters to the Google Apps Script Web App.
+     */
+    const QUOTE_FIELDS = [
+      { key: 'firstName', label: 'First Name' },
+      { key: 'lastName', label: 'Last Name' },
+      { key: 'dob', label: 'Date of Birth' },
+      { key: 'streetAddress', label: 'Street Address' },
+      { key: 'city', label: 'City' },
+      { key: 'state', label: 'State' },
+      { key: 'zipCode', label: 'ZIP / Postal Code' },
+      { key: 'phone', label: 'Phone Number' },
+      { key: 'email', label: 'Email Address' },
+      { key: 'vehicle1', label: 'Primary Vehicle (Make & Model)' },
+      { key: 'vehicle2', label: 'Second Vehicle (Make & Model)' }
+    ];
+
+    let currentStep = 1;
+
+    /**
+     * Toggles visibility of the optional second vehicle make and model inputs.
+     */
+    function toggleSecondVehicle() {
+      const checkbox = document.getElementById('addSecondVehicle');
+      const container = document.getElementById('second-vehicle-fields');
+      if (!checkbox || !container) return;
+      const checked = checkbox.checked;
+      container.classList.toggle('hidden', !checked);
+      if (!checked) {
+        const m2 = document.getElementById('vehicle2Make');
+        const mod2 = document.getElementById('vehicle2Model');
+        if (m2) m2.value = '';
+        if (mod2) mod2.value = '';
+      }
+    }
+
+    /**
+     * Clears field-level error messages, error borders, and the validation summary box.
+     */
+    function clearValidationErrors() {
+      const alertBox = document.getElementById('validation-alert');
+      const alertList = document.getElementById('validation-list');
+      if (alertBox) alertBox.classList.add('hidden');
+      if (alertList) alertList.innerHTML = '';
+
+      document.querySelectorAll('[id^="err-"]').forEach((el) => {
+        el.textContent = '';
+        el.classList.add('hidden');
+      });
+
+      const form = document.getElementById('auto-quote-form');
+      if (form) {
+        form.querySelectorAll('input, select').forEach((input) => {
+          input.classList.remove('border-red-500', 'ring-2', 'ring-red-500/30');
+        });
+      }
+    }
+
+    /**
+     * Records a validation error for a specific input and appends the message to the summary list.
+     */
+    function setFieldError(fieldId, message, errors) {
+      const errEl = document.getElementById(`err-${fieldId}`);
+      if (errEl) {
+        errEl.textContent = message;
+        errEl.classList.remove('hidden');
+      }
+
+      const inputEl = document.getElementById(fieldId);
+      if (inputEl && inputEl.type !== 'checkbox') {
+        inputEl.classList.add('border-red-500', 'ring-2', 'ring-red-500/30');
+      }
+
+      if (Array.isArray(errors)) {
+        errors.push(message);
+      }
+    }
+
+    /**
+     * Advances from the current step to the next step after validating current step inputs.
+     */
+    function nextStep(fromStep) {
+      if (!validateStep(fromStep)) return;
+      const target = Math.min(3, fromStep + 1);
+      setStep(target);
+      const form = document.getElementById('auto-quote-form');
+      if (form) form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /**
+     * Moves backward to the previous step in the multi-step form.
+     */
+    function prevStep(fromStep) {
+      const target = Math.max(1, fromStep - 1);
+      setStep(target);
+      const form = document.getElementById('auto-quote-form');
+      if (form) form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /**
+     * Allows jumping between steps from the top step tabs, validating prior steps when moving forward.
+     */
+    function jumpToStep(targetStep) {
+      if (targetStep === currentStep) return;
+      if (targetStep > currentStep) {
+        for (let s = currentStep; s < targetStep; s++) {
+          if (!validateStep(s)) {
+            setStep(s);
+            validateStep(s);
+            return;
+          }
+        }
+      }
+      setStep(targetStep);
+    }
+
+    /**
+     * Adjusts illustrative sample carrier rates based on US ZIP prefix so users can compare regional estimates.
+     */
+    function handleHeroZipInput() {
+      const zipInput = document.getElementById('hero-zip-input');
+      if (!zipInput) return;
+      const raw = zipInput.value.replace(/\D/g, '').slice(0, 5);
+      zipInput.value = raw;
+      updateSampleRatesForZip(raw);
+    }
+
+    function updateSampleRatesForZip(zip) {
+      const safeDriveEl = document.getElementById('rate-safedrive');
+      const apexEl = document.getElementById('rate-apex');
+      const clearRoadEl = document.getElementById('rate-clearroad');
+      const crestlineEl = document.getElementById('rate-crestline');
+      const regionLabel = document.getElementById('zip-region-label');
+
+      if (!safeDriveEl || !apexEl || !clearRoadEl || !crestlineEl || !regionLabel) return;
+
+      if (!zip || zip.length < 3) {
+        safeDriveEl.textContent = '$64';
+        apexEl.textContent = '$58';
+        clearRoadEl.textContent = '$61';
+        crestlineEl.textContent = '$69';
+        regionLabel.textContent = 'National Sample';
+        return;
+      }
+
+      const firstDigit = Number(zip[0]);
+      const offsetByDigit = {
+        0: 4,
+        1: 7,
+        2: 2,
+        3: 5,
+        4: -3,
+        5: -4,
+        6: -1,
+        7: 1,
+        8: 0,
+        9: 8
+      };
+      const delta = offsetByDigit[firstDigit] || 0;
+
+      safeDriveEl.textContent = `$${Math.max(45, 64 + delta)}`;
+      apexEl.textContent = `$${Math.max(42, 58 + delta)}`;
+      clearRoadEl.textContent = `$${Math.max(44, 61 + delta)}`;
+      crestlineEl.textContent = `$${Math.max(49, 69 + delta)}`;
+      regionLabel.textContent = zip.length === 5 ? `ZIP ${zip} Sample` : `ZIP ${zip}xx Sample`;
+    }
+
+    /**
+     * Copies the hero ZIP code into Step 2's ZIP field (and infers state when obvious) and scrolls to the quote card.
+     */
+    function applyHeroZipToQuote() {
+      const zipInput = document.getElementById('hero-zip-input');
+      const feedback = document.getElementById('hero-zip-feedback');
+      if (!zipInput || !feedback) return;
+      const zip = zipInput.value.replace(/\D/g, '').slice(0, 5);
+
+      if (zip.length === 5) {
+        const stepZip = document.getElementById('zipCode');
+        if (stepZip) stepZip.value = zip;
+        const inferredState = inferStateFromZip(zip);
+        const stateSelect = document.getElementById('state');
+        if (inferredState && stateSelect && !stateSelect.value) {
+          stateSelect.value = inferredState;
+        }
+        feedback.textContent = `Applied ZIP ${zip} to your quote form. Complete Steps 1–3 on the right to submit.`;
+        feedback.classList.remove('hidden');
+      } else {
+        feedback.textContent = 'Tip: Enter a 5-digit US ZIP code for regional sample numbers, or start directly with Step 1.';
+        feedback.classList.remove('hidden');
+      }
+
+      const form = document.getElementById('auto-quote-form');
+      if (form) form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /**
+     * Lightweight US ZIP prefix helper for convenience prefill in Step 2.
+     */
+    function inferStateFromZip(zip) {
+      const prefix3 = Number(zip.slice(0, 3));
+      const prefix1 = zip[0];
+      if (prefix3 >= 770 && prefix3 <= 799) return 'TX';
+      if (prefix3 >= 733 && prefix3 <= 789) return 'TX';
+      if (prefix3 >= 900 && prefix3 <= 961) return 'CA';
+      if (prefix3 >= 320 && prefix3 <= 349) return 'FL';
+      if (prefix3 >= 100 && prefix3 <= 149) return 'NY';
+      if (prefix1 === '6' && prefix3 >= 600 && prefix3 <= 629) return 'IL';
+      if (prefix1 === '3' && prefix3 >= 300 && prefix3 <= 319) return 'GA';
+      if (prefix1 === '8' && prefix3 >= 850 && prefix3 <= 865) return 'AZ';
+      if (prefix1 === '9' && prefix3 >= 980 && prefix3 <= 994) return 'WA';
+      return '';
+    }
+
+    /**
+     * Loads the active Google Apps Script /exec URL from localStorage or falls back to DEFAULT_WEBHOOK_URL.
+     */
+    function getActiveWebhookUrl() {
+      try {
+        const saved = (localStorage.getItem(STORAGE_KEY) || '').trim();
+        if (saved) return saved;
+      } catch (err) {
+        console.warn('Could not read saved webhook URL:', err);
+      }
+      return (DEFAULT_WEBHOOK_URL || '').trim();
+    }
+
+    /**
+     * Checks whether a URL looks like a valid HTTPS Google Apps Script /exec endpoint.
+     */
+    function isValidExecUrl(url) {
+      if (!url) return false;
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === 'https:' && parsed.hostname === 'script.google.com' && parsed.pathname.endsWith('/exec');
+      } catch (_) {
+        return false;
+      }
+    }
+
+    /**
+     * Updates setup inputs and status banners to reflect whether a /exec link is connected.
+     */
+    function applyWebhookUrlToUI(url) {
+      const mainInput = document.getElementById('cfg-webhook-url');
+      const quickInput = document.getElementById('quick-webhook-url');
+      if (mainInput) mainInput.value = url;
+      if (quickInput) quickInput.value = url;
+
+      const connected = isValidExecUrl(url);
+      const badge = document.getElementById('header-config-badge');
+      const statusBanner = document.getElementById('mode-status-banner');
+      const statusTitle = document.getElementById('mode-status-title');
+      const statusDesc = document.getElementById('mode-status-desc');
+
+      if (connected) {
+        if (badge) {
+          badge.textContent = 'Live Sync';
+          badge.className = 'hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-teal-500/25 text-teal-200';
+        }
+        if (statusBanner) {
+          statusBanner.className = 'p-4 rounded-2xl bg-teal-500/15 border border-teal-400/35 text-teal-100 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        }
+        if (statusTitle) {
+          statusTitle.textContent = 'Google Web App (/exec) Connected';
+          statusTitle.className = 'font-semibold text-teal-200';
+        }
+        if (statusDesc) {
+          statusDesc.innerHTML = 'Live mode active! Every completed 3-step quote will post directly to your connected Google Sheet.';
+        }
+      } else {
+        if (badge) {
+          badge.textContent = 'Demo Mode';
+          badge.className = 'hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium bg-amber-500/20 text-amber-300';
+        }
+        if (statusBanner) {
+          statusBanner.className = 'p-4 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-100 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        }
+        if (statusTitle) {
+          statusTitle.textContent = 'Preview / Test Mode Active';
+          statusTitle.className = 'font-semibold text-amber-200';
+        }
+        if (statusDesc) {
+          statusDesc.innerHTML = 'You can test all 3 steps right now. Paste your Google Apps Script <code class="px-1 py-0.5 rounded bg-black/30 text-amber-200">/exec</code> link to start logging live quotes to Google Sheets.';
+        }
+      }
+    }
+
+    /**
+     * Saves the /exec URL from the inline setup section.
+     */
+    function saveWebhookConfig() {
+      const input = document.getElementById('cfg-webhook-url');
+      if (!input) return;
+      const url = input.value.trim();
+      try {
+        localStorage.setItem(STORAGE_KEY, url);
+      } catch (err) {
+        console.warn('Could not save webhook URL:', err);
+      }
+      applyWebhookUrlToUI(url);
+
+      const feedback = document.getElementById('config-feedback');
+      if (!feedback) return;
+      feedback.classList.remove('hidden');
+
+      if (!url) {
+        feedback.className = 'mt-5 p-3.5 rounded-xl text-sm font-medium bg-slate-100 border border-slate-200 text-slate-800';
+        feedback.textContent = 'Link cleared. The form is currently in Preview / Test Mode.';
+      } else if (!isValidExecUrl(url)) {
+        feedback.className = 'mt-5 p-3.5 rounded-xl text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
+        feedback.textContent = 'Saved, though make sure your URL starts with https://script.google.com/ and ends with /exec.';
+      } else {
+        feedback.className = 'mt-5 p-3.5 rounded-xl text-sm font-medium bg-teal-50 border border-teal-200 text-teal-900';
+        feedback.textContent = 'Connected! Your /exec link is saved and ready to receive quote submissions.';
+      }
+    }
+
+    /**
+     * Clears the saved /exec URL and reverts to DEFAULT_WEBHOOK_URL (or Demo Mode if empty).
+     */
+    function resetWebhookConfig() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      const fallback = (DEFAULT_WEBHOOK_URL || '').trim();
+      applyWebhookUrlToUI(fallback);
+
+      const feedback = document.getElementById('config-feedback');
+      if (!feedback) return;
+      feedback.classList.remove('hidden');
+      feedback.className = 'mt-5 p-3.5 rounded-xl text-sm font-medium bg-slate-100 border border-slate-200 text-slate-800';
+      feedback.textContent = fallback
+        ? 'Reset to the hardcoded DEFAULT_WEBHOOK_URL.'
+        : 'Cleared saved /exec link. The quote form is back in Preview / Test Mode.';
+    }
+
+    /**
+     * Opens or closes the quick setup modal.
+     */
+    function toggleConfigDrawer(show) {
+      const backdrop = document.getElementById('config-drawer-backdrop');
+      if (!backdrop) return;
+      if (show) {
+        const quickInput = document.getElementById('quick-webhook-url');
+        if (quickInput) quickInput.value = getActiveWebhookUrl();
+        backdrop.classList.remove('hidden');
+      } else {
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Saves the /exec URL from the quick modal and closes it.
+     */
+    function saveQuickUrl() {
+      const quickInput = document.getElementById('quick-webhook-url');
+      if (!quickInput) return;
+      const url = quickInput.value.trim();
+      try {
+        localStorage.setItem(STORAGE_KEY, url);
+      } catch (_) {}
+      applyWebhookUrlToUI(url);
+      toggleConfigDrawer(false);
+
+      const feedback = document.getElementById('config-feedback');
+      if (!feedback) return;
+      feedback.classList.remove('hidden');
+      feedback.className = isValidExecUrl(url)
+        ? 'mt-5 p-3.5 rounded-xl text-sm font-medium bg-teal-50 border border-teal-200 text-teal-900'
+        : 'mt-5 p-3.5 rounded-xl text-sm font-medium bg-amber-50 border border-amber-200 text-amber-900';
+      feedback.textContent = isValidExecUrl(url)
+        ? 'Connected! Your /exec link is saved and active.'
+        : 'URL saved—verify it starts with https://script.google.com/ and ends with /exec.';
+    }
+
+    /**
+     * Updates active step panel, progress bar, step counter, and step tabs.
+     */
+    function setStep(stepNum) {
+      currentStep = stepNum;
+      clearValidationErrors();
+
+      const confEl = document.getElementById('quote-confirmation');
+      if (confEl) confEl.classList.add('hidden');
+
+      [1, 2, 3].forEach((n) => {
+        const stepPanel = document.getElementById(`step-${n}`);
+        if (stepPanel) {
+          stepPanel.classList.toggle('hidden', stepNum !== n);
+        }
+      });
+
+      const headings = {
+        1: 'Step 1: Driver & Vehicles',
+        2: 'Step 2: Address & Location',
+        3: 'Step 3: Contact & Rate Match'
+      };
+      const stepHeading = document.getElementById('step-heading');
+      if (stepHeading) {
+        stepHeading.textContent = headings[stepNum] || headings[1];
+      }
+
+      const stepCounter = document.getElementById('step-counter');
+      if (stepCounter) {
+        stepCounter.textContent = `Step ${stepNum} of 3`;
+      }
+
+      const progressFill = document.getElementById('quote-progress-fill');
+      const progressBar = document.getElementById('quote-progress-bar');
+      const widthClasses = { 1: 'w-1/3', 2: 'w-2/3', 3: 'w-full' };
+      if (progressFill) {
+        progressFill.className = `h-full bg-gradient-to-r from-blue-600 to-teal-500 rounded-full transition-all duration-300 ${widthClasses[stepNum] || 'w-1/3'}`;
+      }
+      if (progressBar) {
+        progressBar.setAttribute('aria-valuenow', String(stepNum));
+      }
+
+      document.querySelectorAll('.step-tab').forEach((tab) => {
+        const tabStep = Number(tab.getAttribute('data-step-tab'));
+        const badge = tab.querySelector('span:first-child');
+        if (tabStep === stepNum) {
+          tab.className = 'step-tab text-left flex items-center gap-1.5 text-blue-700 font-semibold cursor-pointer';
+          if (badge) badge.className = 'w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] flex items-center justify-center shrink-0';
+        } else if (tabStep < stepNum) {
+          tab.className = 'step-tab text-left flex items-center gap-1.5 text-teal-700 font-medium cursor-pointer';
+          if (badge) badge.className = 'w-5 h-5 rounded-full bg-teal-600 text-white text-[11px] flex items-center justify-center shrink-0';
+        } else {
+          tab.className = 'step-tab text-left flex items-center gap-1.5 text-slate-500 hover:text-slate-800 cursor-pointer';
+          if (badge) badge.className = 'w-5 h-5 rounded-full bg-slate-200 text-slate-700 text-[11px] flex items-center justify-center shrink-0';
+        }
+      });
+    }
+
+    /**
+     * Validates inputs for Step 1, Step 2, or Step 3.
+     */
+    function validateStep(stepNum) {
+      clearValidationErrors();
+      const errors = [];
+
+      if (stepNum === 1) {
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const dobVal = document.getElementById('dob').value.trim();
+        const v1Make = document.getElementById('vehicle1Make').value.trim();
+        const v1Model = document.getElementById('vehicle1Model').value.trim();
+
+        if (!firstName) setFieldError('firstName', 'First name is required.', errors);
+        if (!lastName) setFieldError('lastName', 'Last name is required.', errors);
+
+        if (!dobVal) {
+          setFieldError('dob', 'Date of birth is required.', errors);
+        } else {
+          const birthDate = new Date(dobVal + 'T00:00:00');
+          const today = new Date();
+          if (Number.isNaN(birthDate.getTime()) || birthDate > today) {
+            setFieldError('dob', 'Please enter a valid past date of birth.', errors);
+          } else {
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+              age--;
+            }
+            if (age < 16 || age > 115) {
+              setFieldError('dob', 'Primary driver age must be between 16 and 115 years.', errors);
+            }
+          }
+        }
+
+        if (!v1Make) setFieldError('vehicle1Make', 'Primary vehicle make is required.', errors);
+        if (!v1Model) setFieldError('vehicle1Model', 'Primary vehicle model is required.', errors);
+      }
+
+      if (stepNum === 2) {
+        const streetAddress = document.getElementById('streetAddress').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const state = document.getElementById('state').value.trim();
+        const zipCode = document.getElementById('zipCode').value.trim();
+
+        if (!streetAddress) setFieldError('streetAddress', 'Street address is required.', errors);
+        if (!city) setFieldError('city', 'City is required.', errors);
+        if (!state) setFieldError('state', 'Please select a US state.', errors);
+
+        if (!/^\d{5}(-\d{4})?$/.test(zipCode)) {
+          setFieldError('zipCode', 'Please enter a valid 5-digit US ZIP code (e.g., 78701).', errors);
+        }
+      }
+
+      if (stepNum === 3) {
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const consent = document.getElementById('consentCheck').checked;
+
+        const digitsOnlyPhone = phone.replace(/\D/g, '');
+        if (!phone || digitsOnlyPhone.length < 10) {
+          setFieldError('phone', 'Please enter a valid 10-digit phone number.', errors);
+        }
+
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setFieldError('email', 'Please enter a valid email address or leave it blank.', errors);
+        }
+
+        if (!consent) {
+          setFieldError('consentCheck', 'Please check the TCPA quote & contact consent box to continue.', errors);
+        }
+      }
+
+      if (errors.length > 0) {
+        const alertBox = document.getElementById('validation-alert');
+        const alertList = document.getElementById('validation-list');
+        if (alertList) alertList.innerHTML = errors.map((e) => `<li>${escapeHtml(e)}</li>`).join('');
+        if (alertBox) {
+          alertBox.classList.remove('hidden');
+          alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        return false;
+      }
+
+      return true;
+    }
+
+    /**
+     * Collects normalized quote data from all three steps.
+     * Optional email is only attached to the payload when entered by the user.
+     */
+    function collectQuoteData() {
+      const v1Make = document.getElementById('vehicle1Make').value.trim();
+      const v1Model = document.getElementById('vehicle1Model').value.trim();
+      const addSecond = document.getElementById('addSecondVehicle').checked;
+      const v2Make = addSecond ? document.getElementById('vehicle2Make').value.trim() : '';
+      const v2Model = addSecond ? document.getElementById('vehicle2Model').value.trim() : '';
+      const rawEmail = document.getElementById('email').value.trim();
+
+      const vehicle1Summary = [v1Make, v1Model].filter(Boolean).join(' ');
+      const vehicle2Summary = [v2Make, v2Model].filter(Boolean).join(' ');
+
+      return {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        dob: document.getElementById('dob').value.trim(),
+        vehicle1: vehicle1Summary,
+        vehicle2: vehicle2Summary || '',
+        streetAddress: document.getElementById('streetAddress').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        state: document.getElementById('state').value.trim(),
+        zipCode: document.getElementById('zipCode').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: rawEmail
+      };
+    }
+
+    /**
+     * Posts form-encoded key-value pairs directly to the Google Apps Script `/exec` URL.
+     */
+    async function postToAppsScript(execUrl, payloadObject) {
+      const params = new URLSearchParams();
+      Object.entries(payloadObject).forEach(([key, val]) => {
+        if (val !== undefined && val !== null && val !== '') {
+          params.append(key, String(val));
+        }
+      });
+
+      await fetch(execUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+        },
+        body: params.toString()
+      });
+
+      return true;
+    }
+
+    /**
+     * Handles final form submission across all steps.
+     */
+    async function handleQuoteSubmit(event) {
+      event.preventDefault();
+
+      if (!validateStep(1)) {
+        setStep(1);
+        validateStep(1);
+        return;
+      }
+      if (!validateStep(2)) {
+        setStep(2);
+        validateStep(2);
+        return;
+      }
+      if (!validateStep(3)) {
+        return;
+      }
+
+      const submitBtn = document.getElementById('submit-quote-btn');
+      const submitText = document.getElementById('submit-btn-text');
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitText) submitText.textContent = 'Submitting...';
+
+      const quoteData = collectQuoteData();
+      const execUrl = getActiveWebhookUrl();
+
+      // Build display rows (omit optional email if left blank)
+      const rows = QUOTE_FIELDS
+        .filter((field) => field.key !== 'email' || Boolean(quoteData.email))
+        .map((field) => ({
+          key: field.key,
+          label: field.label,
+          value: quoteData[field.key] || '(None)'
+        }));
+
+      let liveSent = false;
+      if (isValidExecUrl(execUrl)) {
+        try {
+          await postToAppsScript(execUrl, quoteData);
+          liveSent = true;
+        } catch (err) {
+          console.error('Google Apps Script POST error:', err);
+          liveSent = false;
+        }
+      }
+
+      renderConfirmationView(quoteData, rows, liveSent);
+
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitText) submitText.textContent = 'Compare & Submit Quote';
+    }
+
+    /**
+     * Displays the confirmation view with captured values and payload keys.
+     */
+    function renderConfirmationView(quoteData, rows, liveSent) {
+      [1, 2, 3].forEach((n) => {
+        const panel = document.getElementById(`step-${n}`);
+        if (panel) panel.classList.add('hidden');
+      });
+      clearValidationErrors();
+
+      const confBox = document.getElementById('quote-confirmation');
+      const confTitle = document.getElementById('confirmation-title');
+      const confMsg = document.getElementById('confirmation-message');
+      const modeTag = document.getElementById('submission-mode-tag');
+      const summaryRows = document.getElementById('payload-summary-rows');
+
+      if (confTitle && confMsg && modeTag) {
+        if (liveSent) {
+          confTitle.textContent = 'Submitted to Google Sheet!';
+          confMsg.textContent = `Thank you, ${quoteData.firstName}. Your rate-comparison quote request for ${quoteData.vehicle1} (${quoteData.zipCode}) was sent directly to your connected Google Web App (/exec).`;
+          modeTag.textContent = 'Live /exec POST';
+          modeTag.className = 'text-xs font-semibold px-2 py-0.5 rounded bg-teal-100 text-teal-800';
+        } else {
+          confTitle.textContent = 'Quote Preview Complete (Test Mode)';
+          confMsg.textContent = `Your quote details are ready, ${quoteData.firstName}. You are in Preview / Test Mode—paste your Google Apps Script /exec link below to send live entries to your Google Sheet.`;
+          modeTag.textContent = 'Preview / Test Mode';
+          modeTag.className = 'text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-800';
+        }
+      }
+
+      if (summaryRows) {
+        summaryRows.innerHTML = rows.map((row) => `
+          <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="font-medium text-slate-700">${escapeHtml(row.label)}</span>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/70">${escapeHtml(row.key)}</span>
+              <span class="font-semibold text-slate-900">${escapeHtml(row.value)}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (confBox) {
+        confBox.classList.remove('hidden');
+        const heading = document.getElementById('step-heading');
+        if (heading) heading.textContent = 'Quote Summary';
+        confBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    /**
+     * Resets the quote wizard back to Step 1 with fresh inputs.
+     */
+    function resetQuoteForm() {
+      const form = document.getElementById('auto-quote-form');
+      if (form) form.reset();
+      const secondFields = document.getElementById('second-vehicle-fields');
+      if (secondFields) secondFields.classList.add('hidden');
+      setStep(1);
+    }
+
+    /**
+     * Basic HTML escaping helper for safe dynamic rendering.
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Initialize form event listeners and active /exec URL on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('auto-quote-form');
+      if (form) {
+        form.addEventListener('submit', handleQuoteSubmit);
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          toggleConfigDrawer(false);
+        }
+      });
+
+      applyWebhookUrlToUI(getActiveWebhookUrl());
+      setStep(1);
+    });
+  </script>
 </body>
 </html>
