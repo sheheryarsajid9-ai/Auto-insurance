@@ -530,20 +530,20 @@
      * Set mode to 'exec' (with execUrl) or 'gform' (with gformUrl + entries).
      */
     const DEFAULT_LINK_CONFIG = {
-      mode:'gform',
-      execUrl:https://script.google.com/macros/s/AKfycbyheleKNdOlyP5_hwHMIbAfTInDS9ctqO3TlDXiDDD0muYKbx30xGQiwGGtmfryo7m9/exec '',
-      gformUrl: '',
+      mode: 'gform',
+      execUrl: '',
+      gformUrl:https://script.google.com/macros/s/AKfycbyheleKNdOlyP5_hwHMIbAfTInDS9ctqO3TlDXiDDD0muYKbx30xGQiwGGtmfryo7m9/exec '',
       entries: {
-        firstName:TEST_FIRST&entry.132826997 '',
-        lastName:TEST_LAST&entry.936224616 '',
-        dob:TEST_DOB&entry.1549665342 '',
-        streetAddress:TEST_STREET&entry.1148291176 '',
-        city:TEST_CITY&entry.839544659 '',
-        state:TEST_STATE&entry.1574002705 '',
-        zipCode:TEST_ZIP&entry.1572988911 '',
-        phone:TEST_PHONE&entry.2130785531 '',
+        firstName:entry.132826997 '',
+        lastName:entry.936224616 '',
+        dob:entry.1549665342 '',
+        streetAddress:entry.1148291176 '',
+        city:entry.839544659 '',
+        state:entry.1574002705 '',
+        zipCode:entry.1572988911 '',
+        phone:entry.2130785531 '',
         email: '',
-        vehicle1:TEST_MAKEANDMODELS&entry.1881084926 '',
+        vehicle1:entry.1881084926 '',
         vehicle2: ''
       }
     };
@@ -551,6 +551,11 @@
     const STORAGE_KEY = 'apexguard_form_link_config_v1';
     let currentStep = 1;
     let linkConfig = loadLinkConfig();
+
+    // Safely clone default configuration objects
+    function structuredCloneSafe(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
 
     // Load saved link config from localStorage or fall back to defaults
     function loadLinkConfig() {
@@ -569,10 +574,6 @@
       }
     }
 
-    function structuredCloneSafe(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
-
     // Determine whether a valid endpoint is configured
     function isLiveEndpointConfigured(cfg = linkConfig) {
       if (cfg.mode === 'exec') {
@@ -581,31 +582,7 @@
       return /^https:\/\/docs\.google\.com\/forms\/d\/e\/.+\/formResponse$/i.test(cfg.gformUrl);
     }
 
-    // Switch between Apps Script (/exec) and Direct Google Form (/formResponse) tabs
-    function switchLinkMode(mode) {
-      linkConfig.mode = mode === 'gform' ? 'gform' : 'exec';
-      const execPanel = document.getElementById('mode-panel-exec');
-      const gformPanel = document.getElementById('mode-panel-gform');
-      const execTab = document.getElementById('tab-mode-exec');
-      const gformTab = document.getElementById('tab-mode-gform');
-
-      if (execPanel && gformPanel) {
-        execPanel.classList.toggle('hidden', linkConfig.mode !== 'exec');
-        gformPanel.classList.toggle('hidden', linkConfig.mode !== 'gform');
-      }
-
-      if (execTab && gformTab) {
-        if (linkConfig.mode === 'exec') {
-          execTab.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition cursor-pointer';
-          gformTab.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer';
-        } else {
-          gformTab.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition cursor-pointer';
-          execTab.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer';
-        }
-      }
-    }
-
-    // Populate UI fields and update status badges
+    // Update form status badge
     function syncLinkUI() {
       const pill = document.getElementById('form-connection-pill');
       const live = isLiveEndpointConfigured(linkConfig);
@@ -780,7 +757,9 @@
 
       [1, 2, 3].forEach((n) => {
         const stepDiv = document.getElementById('step-' + n);
-        if (stepDiv) stepDiv.classList.toggle('hidden', n !== currentStep);
+        if (stepDiv) {
+          stepDiv.classList.toggle('hidden', n !== currentStep);
+        }
       });
 
       const titles = {
@@ -809,18 +788,21 @@
       });
     }
 
+    // Advance to next step after validating current step
     function nextStep() {
       if (validateStep(currentStep) && currentStep < 3) {
         setStep(currentStep + 1);
       }
     }
 
+    // Return to previous step
     function prevStep() {
       if (currentStep > 1) {
         setStep(currentStep - 1);
       }
     }
 
+    // Jump directly to a step if earlier steps pass validation
     function jumpToStep(targetStep) {
       if (targetStep <= currentStep) {
         setStep(targetStep);
@@ -832,6 +814,7 @@
       setStep(targetStep);
     }
 
+    // Focus optional second vehicle input
     function toggleSecondVehicle() {
       const input = document.getElementById('vehicle2');
       if (input) input.focus();
@@ -969,6 +952,7 @@
       }
     }
 
+    // Escape HTML characters before inserting summary text
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -977,6 +961,7 @@
         .replace(/"/g, '&quot;');
     }
 
+    // Reset form back to Step 1
     function resetQuoteForm() {
       const form = document.getElementById('auto-quote-form');
       if (form) form.reset();
