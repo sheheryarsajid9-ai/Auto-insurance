@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApexGuard Auto — Compare Car Insurance Rates &amp; Get Quotes</title>
+  <title>Hotline Auto — Compare Car Insurance Rates &amp; Get Quotes</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,10 +24,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2.5 shrink-0">
         <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center shadow-sm">
-          A
+          H
         </span>
         <div class="leading-tight">
-          <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block">ApexGuard Auto</span>
+          <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block">Hotline Auto</span>
           <span class="text-[11px] font-medium text-slate-500 hidden sm:block">Rate Comparison &amp; Quotes</span>
         </div>
       </a>
@@ -513,7 +513,7 @@
           <p>
             <strong class="text-slate-200">Rate &amp; Consent Notice:</strong> *All "up to" discount and savings figures are non-binding examples for comparison only; eligibility and actual rates vary by carrier, state, vehicle, and driver profile. Checking the consent box authorizes quote outreach regarding your requested auto insurance comparison.
           </p>
-          <p>&copy; <span id="year-span">2026</span> ApexGuard Auto Rate Compare. All rights reserved.</p>
+          <p>&copy; <span id="year-span">2026</span> Hotline Auto Rate Compare. All rights reserved.</p>
         </div>
         <div class="flex items-center gap-5 shrink-0 font-medium text-slate-300">
           <a href="#rate-preview" class="hover:text-white transition">Compare Rates</a>
@@ -532,22 +532,23 @@
     const DEFAULT_LINK_CONFIG = {
       mode: 'gform',
       execUrl: '',
-      gformUrl:'https://docs.google.com/forms/d/e/1FAIpQLSe30BtNDQHWiaSWJcT6KCYbkRdOFCFbm2TQVMnwR4zWYdIMVQ/formResponse',
+      gformUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSe30BtNDQHWiaSWJcT6KCYbkRdOFCFbm2TQVMnwR4zWYdIMVQ/formResponse',
       entries: {
-        firstName:'entry.942554376',
-        lastName:'entry.1814449316',
-        dob:'entry.1513185214',
-        streetAddress:'entry.1129002936',
-        city:'entry.2026238721',
-        state:'entry.14281263865',
-        zipCode:'entry.865885375',
-        phone:'entry.949873627'
+        firstName: 'entry.942554376',
+        lastName: 'entry.1814449316',
+        dob: 'entry.1513185214',
+        streetAddress: 'entry.1129002936',
+        city: 'entry.2026238721',
+        state: 'entry.1428126386',
+        zipCode: 'entry.865885375',
+        phone: 'entry.949873627',
         email: '',
-        vehicle1:'entry.638402269',
+        vehicle1: 'entry.638402269',
+        vehicle2: ''
       }
     };
 
-    const STORAGE_KEY = 'apexguard_form_link_config_v1';
+    const STORAGE_KEY = 'hotline_form_link_config_v1';
     let currentStep = 1;
     let linkConfig = loadLinkConfig();
 
